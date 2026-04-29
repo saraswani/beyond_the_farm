@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Insights | AgriFlow AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bccac1",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-container": "#fffbff",
+                    "surface": "#fcf9f8",
+                    "secondary-fixed-dim": "#a5d0ba",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#006c4e",
+                    "primary-fixed-dim": "#68dbae",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-container": "#b85751",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4943",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#00694c",
+                    "on-tertiary-fixed": "#410003",
+                    "on-primary-fixed-variant": "#00513a",
+                    "on-secondary-container": "#426b59",
+                    "primary-fixed": "#86f8c9",
+                    "background": "#fcf9f8",
+                    "on-primary-container": "#f5fff7",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002115",
+                    "on-tertiary-fixed-variant": "#7e2a27",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "inverse-surface": "#313030",
+                    "secondary-fixed": "#c0ecd6",
+                    "secondary": "#3e6655",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-background": "#1c1b1b",
+                    "secondary-container": "#bdead3",
+                    "tertiary": "#993f3a",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1c1b1b",
+                    "primary-container": "#008560",
+                    "inverse-primary": "#68dbae",
+                    "on-secondary-fixed-variant": "#264e3e",
+                    "surface-container-high": "#eae7e7",
+                    "outline": "#6d7a73",
+                    "surface-container": "#f0eded",
+                    "on-secondary-fixed": "#002115",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar (JSON Derived) -->
+<aside class="fixed top-0 left-0 h-screen w-64 border-r border-transparent bg-[#f6f3f2] dark:bg-stone-900 flex flex-col p-4 z-[60]">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#00694c] dark:text-[#bdead3]">AgriFlow AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-stone-500 font-bold">Precision Agronomy</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Analytics is active for "AI Insights" report view -->
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 font-manrope font-semibold text-sm tracking-tight hover:bg-[#e5e2e1] dark:hover:bg-stone-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#00694c] dark:text-[#bdead3] font-bold bg-[#ffffff] dark:bg-stone-800 rounded-lg font-manrope text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 font-manrope font-semibold text-sm tracking-tight hover:bg-[#e5e2e1] dark:hover:bg-stone-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+                Logistics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 font-manrope font-semibold text-sm tracking-tight hover:bg-[#e5e2e1] dark:hover:bg-stone-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 font-manrope font-semibold text-sm tracking-tight hover:bg-[#e5e2e1] dark:hover:bg-stone-800 transition-colors rounded-lg mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-8 p-4 bg-primary-container/10 rounded-xl">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Analysis
+            </button>
+</div>
+</aside>
+<!-- TopAppBar (JSON Derived) -->
+<header class="fixed top-0 right-0 left-64 z-50 flex justify-between items-center px-8 h-20 bg-[#fcf9f8]/80 dark:bg-stone-950/80 backdrop-blur-md shadow-sm opacity-5 shadow-stone-900">
+<div class="flex items-center gap-4">
+<h2 class="font-manrope text-lg font-medium text-[#00694c] dark:text-[#bdead3]">AI Insights</h2>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-sm font-label font-medium text-stone-400">Reports / Yield Prediction</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-2 text-sm w-64 focus:ring-1 focus:ring-primary placeholder-stone-400 font-label" placeholder="Search data points..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-stone-400 text-lg">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-stone-500 hover:text-[#008560] transition-all"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-stone-500 hover:text-[#008560] transition-all"><span class="material-symbols-outlined" data-icon="history_edu">history_edu</span></button>
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged male agricultural scientist in a modern office with soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATnbH2JdDVnscmuaNNLucatXHz3eJD8pb2cXjohzKr2TjqrLtvZTUhkq479jRgFccyctn8QpDxhvCAPCK_BhM8Nu7UXR9b0i_2YsX_2b2KY24XJlE4jvvTCADrjxpP7AqfGe8WBHfkzAM-1Y3P2EM216LXuaEOHcdrBqQONU0Ed5UhsnSX2IpDvNaOq1yz9_bEsimV4oiKI4pgfhLhq9L4i86fMzbTf5R8vom_61mAFzxaLkXkeJnuEHrfDl2XC5qkp0KXXabI5eI"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- Editorial Header Section -->
+<section class="mb-12 max-w-6xl">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-primary font-label font-bold text-xs tracking-widest uppercase mb-2 block">Executive Summary</span>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface">AI Insights &amp; Predictive Analysis</h1>
+<p class="text-on-surface-variant mt-3 max-w-2xl leading-relaxed text-lg">Real-time harvest projections and supply chain risk mitigation powered by the AgriFlow neural network.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold font-label tracking-wider uppercase">Live Sync</span>
+<span class="bg-surface-container-high text-stone-500 px-3 py-1 rounded-full text-[10px] font-bold font-label tracking-wider uppercase">Last Run: 12m ago</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6 max-w-7xl mx-auto">
+<!-- 1. Predictive Yield Forecast (Line Chart Placeholder) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface">Predictive Yield Forecast</h3>
+<p class="text-sm text-stone-400 font-label">Projected metric tons vs historical averages (Q3-Q4)</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-bold font-label uppercase text-stone-500">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-outline-variant/30"></span> Historical</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span> Predicted</div>
+</div>
+</div>
+<div class="h-64 flex items-end gap-1 relative overflow-hidden">
+<!-- Vertical Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-10 pointer-events-none">
+<div class="border-t border-stone-900 w-full"></div>
+<div class="border-t border-stone-900 w-full"></div>
+<div class="border-t border-stone-900 w-full"></div>
+<div class="border-t border-stone-900 w-full"></div>
+</div>
+<!-- Custom Chart Visualizer -->
+<div class="flex-1 bg-surface-container-low h-[40%] rounded-t-lg relative group">
+<div class="absolute bottom-0 left-0 w-full bg-primary/40 h-[110%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[55%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary/50 h-[105%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[70%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary/60 h-[100%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[85%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary/70 h-[95%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[65%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary/80 h-[90%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[45%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary h-[85%] rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[50%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary h-[120%] rounded-t-lg border-t-4 border-white"></div>
+</div>
+<div class="flex-1 bg-surface-container-low h-[60%] rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 w-full bg-primary h-[140%] rounded-t-lg border-t-4 border-white"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-stone-400 font-label tracking-tighter">
+<span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span><span>JAN</span><span>FEB</span>
+</div>
+</div>
+<!-- 4. Sustainability Impact Score (Circular Gauge) -->
+<div class="col-span-12 lg:col-span-4 bg-primary text-on-primary rounded-xl p-8 shadow-lg shadow-primary/10 flex flex-col items-center justify-center text-center">
+<h3 class="text-lg font-headline font-bold mb-1">Sustainability Impact</h3>
+<p class="text-primary-fixed-dim text-xs font-label mb-8">ESG Performance Rating</p>
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-primary-container" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary-fixed" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="66" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-extrabold tracking-tighter">85</span>
+<span class="text-[10px] font-bold opacity-80 uppercase">Score</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full">
+<div class="bg-primary-container/40 p-3 rounded-lg">
+<p class="text-[10px] font-bold opacity-70 uppercase tracking-widest mb-1 text-left">Water</p>
+<p class="text-xl font-bold text-left">-12%</p>
+</div>
+<div class="bg-primary-container/40 p-3 rounded-lg">
+<p class="text-[10px] font-bold opacity-70 uppercase tracking-widest mb-1 text-left">Carbon</p>
+<p class="text-xl font-bold text-left">-08%</p>
+</div>
+</div>
+</div>
+<!-- 2. Spoilage Risk Heatmap -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-low rounded-xl p-8 overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-headline font-bold text-on-surface">Spoilage Risk Heatmap</h3>
+<span class="material-symbols-outlined text-stone-400">map</span>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden relative border border-outline-variant/20">
+<img alt="Heatmap" class="w-full h-full object-cover grayscale opacity-40" data-alt="abstract satellite thermal map of agricultural fields with colorful orange and red hotspots over dark green terrain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD-_CYKdvDl7nC2eWAcwgmT8bhw6CzKsiJM_V2m4sqeivVoiWGcDKcp9eI4J109yPSQXYjSyWyuMx2pQTL-qJKBNo1jXr8mcJO0VnbusmXO8ZzY7Yi-OUQ0yuJ_ZPqPm4p1YQ4MEXRB14mjho84CcLd9YLyGV2_oizslER4bU7nPgJH9qvn63x_Ue2U0B1jQVGyVg-AHtwS9Z8Gj4jW_M76a-6NK96GmfOf7G76m3FGji6WtIjhez62RtoIBAq74RheS1EywnGuTo"/>
+<!-- Pulsing Hotspots -->
+<div class="absolute top-1/4 left-1/3 w-16 h-16 bg-error/30 rounded-full animate-pulse flex items-center justify-center">
+<div class="w-4 h-4 bg-error rounded-full shadow-[0_0_15px_rgba(186,26,26,0.6)]"></div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 w-24 h-24 bg-tertiary/20 rounded-full animate-pulse delay-700 flex items-center justify-center">
+<div class="w-6 h-6 bg-tertiary rounded-full shadow-[0_0_15px_rgba(153,63,58,0.6)]"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-lg flex items-center gap-4">
+<div class="w-2 h-12 bg-error rounded-full"></div>
+<div>
+<p class="text-xs font-bold text-stone-500 uppercase tracking-tighter">Critical Zone</p>
+<p class="text-sm font-bold text-on-surface">Node #842 - Temp Spike</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Logistics Optimization Recommendations -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface">Logistics Optimization</h3>
+<p class="text-sm text-stone-400 font-label">AI-driven rerouting and load balancing</p>
+</div>
+<button class="text-primary text-xs font-bold font-label uppercase tracking-widest hover:underline transition-all">View All Nodes</button>
+</div>
+<div class="space-y-4 flex-1">
+<div class="p-5 bg-surface-container-low rounded-xl flex items-center justify-between group hover:bg-secondary-container/20 transition-all cursor-pointer">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Reroute Batch #902</p>
+<p class="text-xs text-stone-500 font-label">Avoid incoming weather delay at Central Hub</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-primary font-label">+2.4h saved</span>
+<span class="material-symbols-outlined text-stone-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<div class="p-5 bg-surface-container-low rounded-xl flex items-center justify-between group hover:bg-secondary-container/20 transition-all cursor-pointer">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">check_box</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Consolidate Shipments A4 &amp; B12</p>
+<p class="text-xs text-stone-500 font-label">Load capacity at 98% efficiency with merger</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-primary font-label">$1.2k profit</span>
+<span class="material-symbols-outlined text-stone-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<div class="p-5 bg-surface-container-low rounded-xl flex items-center justify-between group hover:bg-secondary-container/20 transition-all cursor-pointer">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary">thermometer</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Pre-cool Storage Unit #09</p>
+<p class="text-xs text-stone-500 font-label">Predicted energy savings of 15% via smart chilling</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-primary font-label">-15% kWh</span>
+<span class="material-symbols-outlined text-stone-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="close-up of a smiling young male logistics manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdqbZxTxmkMA-nGqp6fY9lFKEE3Az2cMc8J0jHobY9rTtlew_LBaUqb2vcjvGYU4eVZ10dEdPF7RbnKHQ5jUhy56Epa6CZqdoD_G0qv3W0hfSQ-WB4SGFHJyE9WHpdByidf-hsEC6gKD_QUlYSXYG9DclU3ZfTs2Egash7Npcy3dbS0DLaYFnYlpZyRuZ7SJuSy5H7V1QvmTesyWuGGub9ghFOAtifNOqxge8hw-ipHeG3PfdDsRbecq3c4AEHbni5a1yAHShExPI"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="professional portrait of a confident female operations director" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChTnfPNVoWUnp1nocxbtwM0x5zrLTmQ0bV-kIpw-42siWMoXoSYVISBB15VZWlc9uchKSj-hlZCFRnoZv0CMEJXKk8e2rz80MTVqX8bFFLSi8d1f6rh0c96YDtvXQOuXQBKYrVR125viaM7DiZ6yHarPTED6tOrGrPlXs6ZM81sAMf73GsAEGrYPJGPWkbqNb0r41jptWdqwmoepQe445eU1ZBjfoZoFK282Wmtev0lDu2ToM7Q1ftNSWLzAEMfyPtqAn4lN6Kd1k"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary flex items-center justify-center text-[10px] text-white font-bold">+4</div>
+</div>
+<p class="text-xs font-label text-stone-500 italic">4 decisions pending executive approval</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>
